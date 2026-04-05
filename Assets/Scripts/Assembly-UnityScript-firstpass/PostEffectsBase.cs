@@ -176,7 +176,7 @@ public class PostEffectsBase : MonoBehaviour
 		float num2 = default(float);
 		float num3 = default(float);
 		float num4 = default(float);
-		RenderTexture.active = dest;
+		Graphics.SetRenderTarget(dest);
 		bool flag = true;
 		GL.PushMatrix();
 		GL.LoadOrtho();

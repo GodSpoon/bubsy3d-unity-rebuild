@@ -1,4 +1,7 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using System.Collections.Generic;
+using System;
 public class CollectionUI : MonoBehaviour
 {
 	[Serializable]
@@ -57,10 +60,21 @@ public class CollectionUI : MonoBehaviour
 		return true;
 	}
 
-	private void OnLevelWasLoaded(int levelInd)
+	private void OnEnable()
 	{
+		SceneManager.sceneLoaded += OnSceneLoaded;
+	}
+
+	private void OnDisable()
+	{
+		SceneManager.sceneLoaded -= OnSceneLoaded;
+	}
+
+	private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+	{
+		int levelInd = scene.buildIndex;
 		MonoBehaviour.print("here");
-		if (Application.loadedLevelName == "credits" && VarShare.timerMode)
+		if (scene.name == "credits" && VarShare.timerMode)
 		{
 			runTimer = false;
 		}

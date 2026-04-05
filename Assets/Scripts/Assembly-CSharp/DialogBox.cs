@@ -1,4 +1,7 @@
 using UnityEngine;
+using System;
+using System.Collections;
+using System.Collections.Generic;
 public class DialogBox : MonoBehaviour
 {
 	public static Dictionary<Transform, DialogBox> boxDic = new Dictionary<Transform, DialogBox>();

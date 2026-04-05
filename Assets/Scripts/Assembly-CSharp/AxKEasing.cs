@@ -1,4 +1,7 @@
 using UnityEngine;
+using System;
+using System.Collections;
+
 public static class AxKEasing
 {
 	public enum EaseType

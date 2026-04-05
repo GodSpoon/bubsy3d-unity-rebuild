@@ -1,4 +1,7 @@
 using UnityEngine;
+using System.Collections;
+using UnityEngine.Events;
+
 public class GraveFallTrigger : MonoBehaviour
 {
 	public bool oneTime = true;

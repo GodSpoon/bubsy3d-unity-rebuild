@@ -1,4 +1,6 @@
 using UnityEngine;
+using System;
+
 public class NoiseAndGrain : PostEffectsBase
 {
 	public float intensityMultiplier;
@@ -125,7 +127,7 @@ public class NoiseAndGrain : PostEffectsBase
 
 	public static void DrawNoiseQuadGrid(RenderTexture source, RenderTexture dest, Material fxMaterial, Texture2D noise, int passNr)
 	{
-		RenderTexture.active = dest;
+		Graphics.SetRenderTarget(dest);
 		float num = (float)noise.width * 1f;
 		float num2 = 1f * (float)source.width / TILE_AMOUNT;
 		fxMaterial.SetTexture("_MainTex", source);

@@ -68,7 +68,7 @@ public class RockTrigger : MonoBehaviour
 		while (Vector3.Distance(bubs.transform.position, posObj2.position) > 0.05f)
 		{
 			bubs.transform.position = Vector3.MoveTowards(bubs.transform.position, posObj2.position, Time.deltaTime * 1f);
-			cam.fov = Mathf.MoveTowards(cam.fov, 2f, Time.deltaTime * 8f);
+			cam.fieldOfView = Mathf.MoveTowards(cam.fieldOfView, 2f, Time.deltaTime * 8f);
 			yield return null;
 		}
 

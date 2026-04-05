@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Boo.Lang;
 using UnityEngine.SceneManagement;
 using UnityEngine;
 
@@ -141,7 +140,7 @@ public class DepthOfFieldScatter : PostEffectsBase
 	{
 		if (cbDrawArgs == null)
 		{
-			cbDrawArgs = new ComputeBuffer(1, 16, ComputeBufferType.DrawIndirect);
+			cbDrawArgs = new ComputeBuffer(1, 16, ComputeBufferType.IndirectArguments);
 			int[] data = new int[4] { 0, 1, 0, 0 };
 			cbDrawArgs.SetData(data);
 		}
@@ -260,7 +259,7 @@ public class DepthOfFieldScatter : PostEffectsBase
 				dx11bokehMaterial.SetTexture("_MainTex", dx11BokehTexture);
 				dx11bokehMaterial.SetVector("_Screen", new Vector3(1f / (1f * (float)source.width), 1f / (1f * (float)source.height), internalBlurWidth));
 				dx11bokehMaterial.SetPass(2);
-				Graphics.DrawProceduralIndirect(MeshTopology.Points, cbDrawArgs, 0);
+				Graphics.DrawProceduralIndirectNow(MeshTopology.Points, cbDrawArgs, 0);
 				Graphics.Blit(temporary, destination);
 				RenderTexture.ReleaseTemporary(temporary);
 				RenderTexture.ReleaseTemporary(renderTexture3);
@@ -314,7 +313,7 @@ public class DepthOfFieldScatter : PostEffectsBase
 				dx11bokehMaterial.SetTexture("_MainTex", dx11BokehTexture);
 				dx11bokehMaterial.SetVector("_Screen", new Vector3(1f / (1f * (float)renderTexture2.width), 1f / (1f * (float)renderTexture2.height), internalBlurWidth));
 				dx11bokehMaterial.SetPass(1);
-				Graphics.DrawProceduralIndirect(MeshTopology.Points, cbDrawArgs, 0);
+				Graphics.DrawProceduralIndirectNow(MeshTopology.Points, cbDrawArgs, 0);
 				dofHdrMaterial.SetTexture("_LowRez", renderTexture2);
 				dofHdrMaterial.SetTexture("_FgOverlap", renderTexture5);
 				dofHdrMaterial.SetVector("_Offsets", 1f * (float)source.width / (1f * (float)renderTexture2.width) * internalBlurWidth * Vector4.one);

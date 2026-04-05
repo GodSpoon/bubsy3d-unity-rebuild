@@ -1,4 +1,6 @@
 using UnityEngine;
+using System;
+
 public class DialogController : MonoBehaviour
 {
 	public static DialogController instance;

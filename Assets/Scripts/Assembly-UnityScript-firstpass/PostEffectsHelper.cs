@@ -12,13 +12,13 @@ public class PostEffectsHelper : MonoBehaviour
 
 	public static void DrawLowLevelPlaneAlignedWithCamera(float dist, RenderTexture source, RenderTexture dest, Material material, Camera cameraForProjectionMatrix)
 	{
-		RenderTexture.active = dest;
+		Graphics.SetRenderTarget(dest);
 		material.SetTexture("_MainTex", source);
 		bool flag = true;
 		GL.PushMatrix();
 		GL.LoadIdentity();
 		GL.LoadProjectionMatrix(cameraForProjectionMatrix.projectionMatrix);
-		float f = cameraForProjectionMatrix.fieldOfView * 0.5f * ((float)Math.PI / 180f);
+		float f = cameraForProjectionMatrix.fieldOfView * 0.5f * (Mathf.PI / 180f);
 		float num = Mathf.Cos(f) / Mathf.Sin(f);
 		float aspect = cameraForProjectionMatrix.aspect;
 		float num2 = aspect / (0f - num);
@@ -66,7 +66,7 @@ public class PostEffectsHelper : MonoBehaviour
 		float num2 = default(float);
 		float num3 = default(float);
 		float num4 = default(float);
-		RenderTexture.active = dest;
+		Graphics.SetRenderTarget(dest);
 		bool flag = true;
 		GL.PushMatrix();
 		GL.LoadOrtho();
@@ -141,7 +141,7 @@ public class PostEffectsHelper : MonoBehaviour
 
 	public static void DrawLowLevelQuad(float x1, float x2, float y1, float y2, RenderTexture source, RenderTexture dest, Material material)
 	{
-		RenderTexture.active = dest;
+		Graphics.SetRenderTarget(dest);
 		material.SetTexture("_MainTex", source);
 		bool flag = true;
 		GL.PushMatrix();

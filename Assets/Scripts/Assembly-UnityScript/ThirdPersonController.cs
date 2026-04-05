@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
+
 public class ThirdPersonController : MonoBehaviour
 {
 	public float walkSpeed;
@@ -275,7 +277,7 @@ public class ThirdPersonController : MonoBehaviour
 				}
 				else
 				{
-					moveDirection = Vector3.RotateTowards(moveDirection, vector3, rotateSpeed * ((float)Math.PI / 180f) * Time.deltaTime, 1000f);
+					moveDirection = Vector3.RotateTowards(moveDirection, vector3, rotateSpeed * (Mathf.PI / 180f) * Time.deltaTime, 1000f);
 					moveDirection = moveDirection.normalized;
 				}
 			}

@@ -1,4 +1,6 @@
 using UnityEngine;
+using System.Collections.Generic;
+
 public class VarShare : MonoBehaviour
 {
 	private static VarShare _instance;
@@ -81,7 +83,7 @@ public class VarShare : MonoBehaviour
 		{
 			if (!_playerAnim)
 			{
-				_playerAnim = playerTrans.FindChild("bubsy_idle").GetComponent<Animation>();
+				_playerAnim = playerTrans.Find("bubsy_idle").GetComponent<Animation>();
 			}
 			return _playerAnim;
 		}

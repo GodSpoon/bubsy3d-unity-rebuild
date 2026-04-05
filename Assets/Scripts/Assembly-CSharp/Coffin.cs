@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 public class Coffin : MonoBehaviour
 {
 	public float xRot = 20f;

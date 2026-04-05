@@ -1,9 +1,11 @@
 using UnityEngine;
+using UnityEngine.UI;
+
 public class ChapterTitle : MonoBehaviour
 {
-	private GUIText chapter;
+	private Text chapter;
 
-	private GUIText title;
+	private Text title;
 
 	private float chapterSize;
 
@@ -17,8 +19,8 @@ public class ChapterTitle : MonoBehaviour
 
 	private void Start()
 	{
-		chapter = GameObject.Find("Chapter_text").GetComponent<GUIText>();
-		title = GameObject.Find("Title_text").GetComponent<GUIText>();
+		chapter = GameObject.Find("Chapter_text").GetComponent<Text>();
+		title = GameObject.Find("Title_text").GetComponent<Text>();
 		chapterSize = chapter.fontSize;
 		titleSize = title.fontSize;
 		timer = maxTime + timeBeforeShrink;

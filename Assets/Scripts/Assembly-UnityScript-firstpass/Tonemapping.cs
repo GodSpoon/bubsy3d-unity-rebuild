@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 public class Tonemapping : PostEffectsBase
 {
 	[Serializable]
@@ -69,7 +70,7 @@ public class Tonemapping : PostEffectsBase
 		tonemapMaterial = CheckShaderAndCreateMaterial(tonemapper, tonemapMaterial);
 		if (!curveTex && type == TonemapperType.UserCurve)
 		{
-			curveTex = new Texture2D(256, 1, TextureFormat.ARGB32, mipmap: false, linear: true);
+			curveTex = new Texture2D(256, 1, TextureFormat.ARGB32, false);
 			curveTex.filterMode = FilterMode.Bilinear;
 			curveTex.wrapMode = TextureWrapMode.Clamp;
 			curveTex.hideFlags = HideFlags.DontSave;
@@ -84,7 +85,7 @@ public class Tonemapping : PostEffectsBase
 	public virtual float UpdateCurve()
 	{
 		float num = 1f;
-		if (Extensions.get_length((System.Array)remapCurve.keys) < 1)
+		if (remapCurve.keys.Length < 1)
 		{
 			remapCurve = new AnimationCurve(new Keyframe(0f, 0f), new Keyframe(2f, 1f));
 		}

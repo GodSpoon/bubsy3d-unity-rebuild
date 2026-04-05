@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 public class PhoneLabel : MonoBehaviour
 {
 	public TextMesh textmesh;
@@ -102,14 +103,14 @@ public class PhoneLabel : MonoBehaviour
 
 	public void Hide()
 	{
-		base.gameObject.active = false;
+		base.gameObject.SetActive(false);
 		if ((bool)shadow_label)
 		{
 			shadow_label.Hide();
 		}
 		if ((bool)icon)
 		{
-			icon.gameObject.active = false;
+			icon.gameObject.SetActive(false);
 		}
 	}
 

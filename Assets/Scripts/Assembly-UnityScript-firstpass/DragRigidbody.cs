@@ -22,7 +22,7 @@ public class DragRigidbody : MonoBehaviour
 		}
 		Camera camera = FindCamera();
 		RaycastHit hitInfo;
-		if (Physics.Raycast(camera.ScreenPointToRay(Input.mousePosition), out hitInfo, 100f, 256) && hitInfo.rigidbody != null && !hitInfo.rigidbody.isKinematic)
+		if (Physics.Raycast(camera.ScreenPointToRay(Input.mousePosition), out hitInfo, 100f, 256) && hitInfo.collider.attachedRigidbody != null && !hitInfo.collider.attachedRigidbody.isKinematic)
 		{
 			if (!springJoint)
 			{
@@ -34,7 +34,7 @@ public class DragRigidbody : MonoBehaviour
 			springJoint.transform.position = hitInfo.point;
 			if (attachToCenterOfMass)
 			{
-				Vector3 position = transform.TransformDirection(hitInfo.rigidbody.centerOfMass) + hitInfo.rigidbody.transform.position;
+				Vector3 position = transform.TransformDirection(hitInfo.collider.attachedRigidbody.centerOfMass) + hitInfo.collider.attachedRigidbody.transform.position;
 				position = springJoint.transform.InverseTransformPoint(position);
 				springJoint.anchor = position;
 			}
@@ -45,7 +45,7 @@ public class DragRigidbody : MonoBehaviour
 			springJoint.spring = spring;
 			springJoint.damper = damper;
 			springJoint.maxDistance = distance;
-			springJoint.connectedBody = hitInfo.rigidbody;
+			springJoint.connectedBody = hitInfo.collider.attachedRigidbody;
 			StartCoroutine(DragObject(hitInfo.distance));
 		}
 	}

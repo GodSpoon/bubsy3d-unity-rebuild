@@ -1,4 +1,8 @@
 using UnityEngine;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
 public class CheatCoder : MonoBehaviour
 {
 	public AudioClip goodLetterClip;

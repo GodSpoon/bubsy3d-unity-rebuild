@@ -1,4 +1,6 @@
 using UnityEngine;
+using System.Collections;
+using UnityEngine.SceneManagement;
 public class TextCardListener : MonoBehaviour
 {
 	public string sceneToLoad;

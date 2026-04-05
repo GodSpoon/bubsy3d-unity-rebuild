@@ -63,7 +63,7 @@ public class ColorCorrectionLut : PostEffectsBase
 		{
 			UnityEngine.Object.DestroyImmediate(converted3DLut);
 		}
-		converted3DLut = new Texture3D(num, num, num, TextureFormat.ARGB32, mipmap: false);
+		converted3DLut = new Texture3D(num, num, num, TextureFormat.ARGB32, false);
 		converted3DLut.SetPixels(array);
 		converted3DLut.Apply();
 		basedOnTempTex = string.Empty;
@@ -114,7 +114,7 @@ public class ColorCorrectionLut : PostEffectsBase
 			{
 				UnityEngine.Object.DestroyImmediate(converted3DLut);
 			}
-			converted3DLut = new Texture3D(num, num, num, TextureFormat.ARGB32, mipmap: false);
+			converted3DLut = new Texture3D(num, num, num, TextureFormat.ARGB32, false);
 			converted3DLut.SetPixels(array);
 			converted3DLut.Apply();
 			basedOnTempTex = path;

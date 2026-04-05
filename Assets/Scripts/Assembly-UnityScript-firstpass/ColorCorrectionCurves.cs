@@ -76,15 +76,15 @@ public class ColorCorrectionCurves : PostEffectsBase
 		selectiveCcMaterial = CheckShaderAndCreateMaterial(colorCorrectionSelectiveShader, selectiveCcMaterial);
 		if (!rgbChannelTex)
 		{
-			rgbChannelTex = new Texture2D(256, 4, TextureFormat.ARGB32, mipmap: false, linear: true);
+			rgbChannelTex = new Texture2D(256, 4, TextureFormat.ARGB32, false);
 		}
 		if (!rgbDepthChannelTex)
 		{
-			rgbDepthChannelTex = new Texture2D(256, 4, TextureFormat.ARGB32, mipmap: false, linear: true);
+			rgbDepthChannelTex = new Texture2D(256, 4, TextureFormat.ARGB32, false);
 		}
 		if (!zCurveTex)
 		{
-			zCurveTex = new Texture2D(256, 1, TextureFormat.ARGB32, mipmap: false, linear: true);
+			zCurveTex = new Texture2D(256, 1, TextureFormat.ARGB32, false);
 		}
 		rgbChannelTex.hideFlags = HideFlags.DontSave;
 		rgbDepthChannelTex.hideFlags = HideFlags.DontSave;

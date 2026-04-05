@@ -1,4 +1,8 @@
 using UnityEngine;
+using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Security.Cryptography;
 	public static class CodeChecker
 	{
 		private static Dictionary<string, List<CodeEngine.CodeAction>> _lookup;

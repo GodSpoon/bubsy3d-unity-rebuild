@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 public class DarkBubsy : MonoBehaviour
 {
 	private bool m_dieing;
@@ -66,9 +67,9 @@ public class DarkBubsy : MonoBehaviour
 		base.gameObject.SetActive(value: false);
 	}
 
-	public void OnCollisionEnter(Collider other)
+	public void OnCollisionEnter(Collision other)
 	{
-		if (!m_dieing && other.name == "BoomSword")
+		if (!m_dieing && other.gameObject.name == "BoomSword")
 		{
 			StartCoroutine(Die(0));
 		}

@@ -1,4 +1,6 @@
 using UnityEngine;
+using System;
+
 public class ImageEffects
 {
 	public static void RenderDistortion(Material material, RenderTexture source, RenderTexture destination, float angle, Vector2 center, Vector2 radius)

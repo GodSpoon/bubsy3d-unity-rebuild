@@ -1,4 +1,11 @@
 using UnityEngine;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine.SceneManagement;
+
+#pragma warning disable CS0618 // 'NetworkPlayer', 'NetworkDisconnection', 'NetworkMessageInfo', 'BitStream', 'RPC' are obsolete: 'The legacy networking system has been removed in Unity 2018.2'
+#pragma warning disable CS0619
+
 public class NetPlayer : MonoBehaviour
 {
 	protected class State
@@ -202,8 +209,12 @@ public class NetPlayer : MonoBehaviour
 			{
 				player_trans = Networking.instance.player_tran;
 				myAnimation.enabled = false;
-				myAnimation.gameObject.SetActiveRecursively(state: false);
-				myAnimation.gameObject.active = true;
+				myAnimation.gameObject.SetActive(false);
+				foreach (Transform child in myAnimation.gameObject.transform)
+				{
+					child.gameObject.SetActive(false);
+				}
+				myAnimation.gameObject.SetActive(true);
 				myAnimation = Networking.instance.player_anim;
 				string text = "twittername";
 				fakeName = ((VarShare.currentMode != BubsyMode.ghost) ? "Bubsy" : "Ghost") + UnityEngine.Random.Range(1980, 2018);
@@ -765,7 +776,7 @@ public class NetPlayer : MonoBehaviour
 	[RPC]
 	public void LoadSceneCommand(string nam)
 	{
-		if (Application.loadedLevelName != nam)
+		if (SceneManager.GetActiveScene().name != nam)
 		{
 			Networking.currentscenename = nam;
 			if (!Networking.batchMode)

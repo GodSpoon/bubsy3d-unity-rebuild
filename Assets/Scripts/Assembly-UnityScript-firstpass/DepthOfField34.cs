@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 public class DepthOfField34 : PostEffectsBase
 {
 	[NonSerialized]
@@ -371,7 +372,7 @@ public class DepthOfField34 : PostEffectsBase
 			return;
 		}
 		Mesh[] meshes = Quads.GetMeshes(tempTex.width, tempTex.height);
-		RenderTexture.active = tempTex;
+		Graphics.SetRenderTarget(tempTex);
 		GL.Clear(clearDepth: false, clearColor: true, new Color(0f, 0f, 0f, 0f));
 		GL.PushMatrix();
 		GL.LoadIdentity();
@@ -444,7 +445,7 @@ public class DepthOfField34 : PostEffectsBase
 			bokehSource2 = RenderTexture.GetTemporary(source.width / (lowTexDivider * bokehDownsample), source.height / (lowTexDivider * bokehDownsample), 0, RenderTextureFormat.ARGBHalf);
 			bokehSource.filterMode = FilterMode.Bilinear;
 			bokehSource2.filterMode = FilterMode.Bilinear;
-			RenderTexture.active = bokehSource2;
+			Graphics.SetRenderTarget(bokehSource2);
 			GL.Clear(clearDepth: false, clearColor: true, new Color(0f, 0f, 0f, 0f));
 		}
 		source.filterMode = FilterMode.Bilinear;

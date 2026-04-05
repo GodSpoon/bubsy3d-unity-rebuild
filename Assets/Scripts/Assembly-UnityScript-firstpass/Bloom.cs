@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 public class Bloom : PostEffectsBase
 {
 	[Serializable]
@@ -149,7 +150,7 @@ public class Bloom : PostEffectsBase
 			bool num = source.format == RenderTextureFormat.ARGBHalf;
 			if (num)
 			{
-				num = GetComponent<Camera>().hdr;
+				num = GetComponent<Camera>().allowHDR;
 			}
 			doHdr = num;
 		}

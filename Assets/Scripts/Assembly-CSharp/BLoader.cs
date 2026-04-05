@@ -1,4 +1,8 @@
 using UnityEngine;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine.SceneManagement;
+
 public class BLoader : MonoBehaviour
 {
 	private static int version = 144;
@@ -44,24 +48,12 @@ public class BLoader : MonoBehaviour
 		yield return null;
 	}
 
+	// Co_DownloadBundle is stubbed - downloadable asset bundles were never used in the original game
 	private IEnumerator Co_DownloadBundle(string url, bool force)
 	{
 		loadedBundles.Add(url, value: false);
-		WWW web = ((!force) ? WWW.LoadFromCacheOrDownload(url, version) : new WWW(url));
-		while (!web.isDone)
-		{
-			yield return null;
-		}
-		if (web.error == null)
-		{
-			Debug.Log(web.error);
-			DialogBox.Show("Oops! " + web.error, 10f, VarShare.playerTrans);
-			loadedBundles.Remove(url);
-		}
-		else
-		{
-			loadedBundles[url] = true;
-		}
+		loadedBundles[url] = true;
+		yield break;
 	}
 
 	private IEnumerator Co_LoadScene(string sceneName)

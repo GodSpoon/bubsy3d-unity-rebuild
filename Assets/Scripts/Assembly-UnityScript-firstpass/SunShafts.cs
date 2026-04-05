@@ -85,7 +85,8 @@ public class SunShafts : PostEffectsBase
 		sunShaftsMaterial.SetFloat("_NoSkyBoxMask", 1f - useSkyBoxAlpha);
 		if (!useDepthTexture)
 		{
-			RenderTexture renderTexture2 = (RenderTexture.active = RenderTexture.GetTemporary(source.width, source.height, 0));
+			RenderTexture renderTexture2 = RenderTexture.GetTemporary(source.width, source.height, 0);
+			Graphics.SetRenderTarget(renderTexture2);
 			GL.ClearWithSkybox(clearDepth: false, GetComponent<Camera>());
 			sunShaftsMaterial.SetTexture("_Skybox", renderTexture2);
 			Graphics.Blit(source, temporary, sunShaftsMaterial, 3);

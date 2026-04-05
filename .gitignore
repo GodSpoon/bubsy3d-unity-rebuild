@@ -8,3 +8,4 @@ Builds/
 *.swp
 *.swo
 UserSettings/
+.mcp.json

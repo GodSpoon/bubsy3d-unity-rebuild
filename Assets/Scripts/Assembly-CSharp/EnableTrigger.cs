@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 public class EnableTrigger : MonoBehaviour
 {
 	public bool oneTime = true;

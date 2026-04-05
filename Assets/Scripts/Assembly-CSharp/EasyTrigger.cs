@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.Events;
+
 	public class EasyTrigger : MonoBehaviour
 	{
 		public bool oneTime = true;

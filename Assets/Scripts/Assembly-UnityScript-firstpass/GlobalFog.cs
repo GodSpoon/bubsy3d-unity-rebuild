@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 public class GlobalFog : PostEffectsBase
 {
 	[Serializable]
@@ -103,7 +104,7 @@ public class GlobalFog : PostEffectsBase
 
 	public static void CustomGraphicsBlit(RenderTexture source, RenderTexture dest, Material fxMaterial, int passNr)
 	{
-		RenderTexture.active = dest;
+		Graphics.SetRenderTarget(dest);
 		fxMaterial.SetTexture("_MainTex", source);
 		GL.PushMatrix();
 		GL.LoadOrtho();

@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 public class ExplosionMat : MonoBehaviour
 {
 	private string[] qualitySel = new string[3] { "QUALITY_LOW", "QUALITY_MED", "QUALITY_HIGH" };

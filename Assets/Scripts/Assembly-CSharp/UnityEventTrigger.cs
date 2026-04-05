@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.Events;
+
 public class UnityEventTrigger : MonoBehaviour
 {
 	public bool once = true;
