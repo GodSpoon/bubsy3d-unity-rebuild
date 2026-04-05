@@ -1,0 +1,10 @@
+Library/
+Temp/
+obj/
+Build/
+Builds/
+*.log
+.DS_Store
+*.swp
+*.swo
+UserSettings/
